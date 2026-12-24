@@ -1,61 +1,31 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
-	"apiVersion": 2,
+	"apiVersion": 3,
 	"name": "emma/slide",
-	"icon": "image-flip-horizontal",
-	"version": "0.1.0",
+	"version": "3.0.0",
 	"title": "Slide",
-	"category": "widgets",
+	"category": "design",
+	"icon": "format-image",
 	"parent": [ "emma/slider" ],
-	"description": "Example block written with ESNext standard and JSX support – build step required.",
+	"description": "One slide of a slider. Holds any blocks.",
+	"textdomain": "emma-slider",
 	"supports": {
-		"align": [ "wide", "full" ],
 		"html": false,
+		"reusable": false,
 		"color": {
+			"background": true,
+			"text": true,
 			"gradients": true,
-			"link": true,
-			"__experimentalDefaultControls": {
-				"background": true,
-				"text": true
-			}
+			"link": true
 		},
 		"spacing": {
-			"margin": [ "top", "bottom" ],
-			"padding": true,
-			"blockGap": true,
-			"__experimentalDefaultControls": {
-				"padding": true,
-				"blockGap": true
-			}
+			"padding": true
 		},
-		"__experimentalBorder": {
-			"color": true,
-			"radius": true,
-			"style": true,
-			"width": true,
-			"__experimentalDefaultControls": {
-				"color": true,
-				"radius": true,
-				"style": true,
-				"width": true
-			}
-		},
-		"typography": {
-			"fontSize": true,
-			"lineHeight": true,
-			"__experimentalFontFamily": true,
-			"__experimentalFontWeight": true,
-			"__experimentalFontStyle": true,
-			"__experimentalTextTransform": true,
-			"__experimentalTextDecoration": true,
-			"__experimentalLetterSpacing": true,
-			"__experimentalDefaultControls": {
-				"fontSize": true
-			}
-		},
-		"__experimentalLayout": { "default": {"type": "constrained" }}
+		"layout": {
+			"default": { "type": "default" },
+			"allowEditing": false
+		}
 	},
-	"textdomain": "emma-slider",
 	"editorScript": "file:./index.js",
-	"editorStyle": "file:./index.css"
+	"render": "file:./render.php"
 }

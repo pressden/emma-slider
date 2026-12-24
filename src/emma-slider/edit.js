@@ -1,251 +1,239 @@
-/**
- * Retrieves the translation of text.
- *
- * @see https://developer.wordpress.org/block-editor/packages/packages-i18n/
- */
 import { __ } from '@wordpress/i18n';
+import {
+	InnerBlocks,
+	InspectorControls,
+	useBlockProps,
+	useInnerBlocksProps,
+} from '@wordpress/block-editor';
+import {
+	PanelBody,
+	SelectControl,
+	TextControl,
+	ToggleControl,
+} from '@wordpress/components';
 
-/**
- * React hook that is used to mark the block wrapper element.
- * It provides all the necessary props like the class name.
- *
- * @see https://developer.wordpress.org/block-editor/packages/packages-block-editor/#useBlockProps
- */
-import { compose } from '@wordpress/compose';
-import { InnerBlocks, useBlockProps, useInnerBlocksProps, InspectorControls, PanelColorSettings, withColors } from '@wordpress/block-editor';
-import { PanelBody, SelectControl, TextareaControl, ToggleControl, Flex, FlexBlock, FlexItem, TextControl, __experimentalNumberControl as NumberControl, __experimentalUnitControl as UnitControl, Icon } from '@wordpress/components';
-import { useSelect } from '@wordpress/data';
-
-/**
- * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
- * Those files can contain any CSS code that gets applied to the editor.
- *
- * @see https://www.npmjs.com/package/@wordpress/scripts#using-css
- */
 import './editor.scss';
 
+const TEMPLATE = [ [ 'emma/slide' ], [ 'emma/slide' ] ];
+
 /**
- * The edit function describes the structure of your block in the context of the
- * editor. This represents what the editor will render when the block is used.
+ * A whole number of slides, or undefined when the field is cleared.
  *
- * @see https://developer.wordpress.org/block-editor/developers/block-api/block-edit-save/#edit
- *
- * @return {WPElement} Element to render.
+ * @param {string} value The field's value.
+ * @return {number|undefined} The count.
  */
-function SliderEdit( {
-	attributes,
-	setAttributes,
-	arrowColor,
-	setArrowColor,
-	paginationColor,
-	setPaginationColor,
-	currentPageColor,
-	setCurrentPageColor
-} ) {
-	const blockProps = useBlockProps();
-	const BLOCK_TEMPLATE = [ 
-		[ 'emma/slide' ]
-	];
-	const ALLOWED_BLOCKS = [
-		[ 'emma/slide' ]
-	];
-	const DEFAULT_BLOCK = {
-		name: 'emma/slide',
-	};
+const toCount = ( value ) => parseInt( value, 10 ) || undefined;
+
+export default function Edit( { attributes, setAttributes } ) {
+	const {
+		type,
+		autoplay,
+		showArrows,
+		arrowPosition,
+		showDots,
+		perPage,
+		perPageTablet,
+		perPageMobile,
+		label,
+	} = attributes;
+
+	// The editor lists the slides one above the other so each one can be edited.
+	const blockProps = useBlockProps( { className: 'emma-slider-editor' } );
 	const innerBlocksProps = useInnerBlocksProps( blockProps, {
-		allowedBlocks: ALLOWED_BLOCKS,
-		__experimentalDefaultBlock: DEFAULT_BLOCK,
-		__experimentalDirectInsert: true,
-		template: BLOCK_TEMPLATE,
-		templateInsertUpdatesSelection: true
+		allowedBlocks: [ 'emma/slide' ],
+		template: TEMPLATE,
+		defaultBlock: { name: 'emma/slide' },
+		directInsert: true,
+		renderAppender: InnerBlocks.ButtonBlockAppender,
 	} );
-	var html = ( html ) => wp.element.RawHTML( { children: html } );
-	const colors = useSelect('core/block-editor').getSettings().colors;
-
-	function SlidesPerPage() {
-		if( attributes.type == 'fade' ) {
-			return (
-				<p>Sliders using the Fade animation cannot show more than one slide per page.</p>
-			)
-		}
-
-		return (
-			<div>
-				<Flex justify='flex-start' style={{ 'margin-bottom': '0.5rem' }}>
-					<FlexItem>
-						<Icon icon={ 'desktop' } />
-					</FlexItem>
-					<FlexItem style={{ width: '130px' }}>
-						<NumberControl
-							value={ attributes.slidesPerPageDesktop }
-							placeholder={ '1' }
-							isDragEnabled={ false }
-							onChange={ ( value ) =>
-								setAttributes( { slidesPerPageDesktop: parseInt( value ) || '' } )
-							}
-						/>
-					</FlexItem>
-					<FlexBlock>
-						desktop
-					</FlexBlock>
-				</Flex>
-				<Flex justify='flex-start' style={{ 'margin-bottom': '0.5rem' }}>
-				<FlexItem>
-					<Icon icon={ 'tablet' } />
-				</FlexItem>
-					<FlexItem style={{ width: '130px' }}>
-						<NumberControl
-							value={ attributes.slidesPerPageTablet }
-							placeholder={ 'same as desktop' }
-							isDragEnabled={ false }
-							onChange={ ( value ) =>
-								setAttributes( { slidesPerPageTablet: parseInt( value ) || '' } )
-							}
-						/>
-					</FlexItem>
-					<FlexItem>
-						tablet
-					</FlexItem>
-				</Flex>
-				<Flex justify='flex-start'>
-					<FlexItem>
-						<Icon icon={ 'smartphone' } />
-					</FlexItem>
-					<FlexItem style={{ width: '130px' }}>
-						<NumberControl
-							value={ attributes.slidesPerPageMobile }
-							placeholder={ 'same as tablet' }
-							isDragEnabled={ false }
-							onChange={ ( value ) =>
-								setAttributes( { slidesPerPageMobile: parseInt( value ) || '' } )
-							}
-						/>
-					</FlexItem>
-					<FlexItem>
-						phone
-					</FlexItem>
-				</Flex>
-			</div>
-		)
-	}
 
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody
-					title={ __( 'General Settings' ) }
-				>
+				<PanelBody title={ __( 'Slides', 'emma-slider' ) }>
 					<SelectControl
-						label={ __( 'Slider Type' ) }
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Movement', 'emma-slider' ) }
+						value={ type }
 						options={ [
-							{ label: __( 'Slide' ), value: 'slide' },
-							{ label: __( 'Loop' ), value: 'loop' },
-							{ label: __( 'Fade' ), value: 'fade' },
+							{
+								label: __(
+									'Slide, stop at the ends',
+									'emma-slider'
+								),
+								value: 'slide',
+							},
+							{
+								label: __(
+									'Slide, loop around',
+									'emma-slider'
+								),
+								value: 'loop',
+							},
+							{
+								label: __( 'Fade', 'emma-slider' ),
+								value: 'fade',
+							},
 						] }
-						value={ attributes.type }
 						onChange={ ( value ) =>
 							setAttributes( { type: value } )
 						}
 					/>
+					{ 'fade' === type ? (
+						<p>
+							{ __(
+								'Fade shows one slide at a time.',
+								'emma-slider'
+							) }
+						</p>
+					) : (
+						<>
+							<TextControl
+								__nextHasNoMarginBottom
+								type="number"
+								__next40pxDefaultSize
+								label={ __(
+									'Slides at a time',
+									'emma-slider'
+								) }
+								min={ 1 }
+								max={ 6 }
+								value={ perPage }
+								onChange={ ( value ) =>
+									setAttributes( {
+										perPage: toCount( value ) || 1,
+									} )
+								}
+							/>
+							<TextControl
+								__nextHasNoMarginBottom
+								type="number"
+								__next40pxDefaultSize
+								label={ __( 'On tablets', 'emma-slider' ) }
+								min={ 1 }
+								max={ 6 }
+								placeholder={ __(
+									'Same as above',
+									'emma-slider'
+								) }
+								value={ perPageTablet ?? '' }
+								onChange={ ( value ) =>
+									setAttributes( {
+										perPageTablet: toCount( value ),
+									} )
+								}
+							/>
+							<TextControl
+								__nextHasNoMarginBottom
+								type="number"
+								__next40pxDefaultSize
+								label={ __( 'On phones', 'emma-slider' ) }
+								min={ 1 }
+								max={ 6 }
+								placeholder={ __(
+									'Same as tablets',
+									'emma-slider'
+								) }
+								value={ perPageMobile ?? '' }
+								onChange={ ( value ) =>
+									setAttributes( {
+										perPageMobile: toCount( value ),
+									} )
+								}
+							/>
+						</>
+					) }
+				</PanelBody>
+				<PanelBody title={ __( 'Autoplay', 'emma-slider' ) }>
 					<TextControl
-						label={ __( 'Autoplay Timer (seconds)' ) }
-						value={ attributes.autoplayInterval }
-						type={ 'number' }
-						placeholder={ 'autoplay off' }
-						help={ 'leave empty to use 0 to disable autoplay' }
+						__nextHasNoMarginBottom
+						type="number"
+						__next40pxDefaultSize
+						label={ __( 'Seconds per slide', 'emma-slider' ) }
+						help={ __(
+							'0 turns autoplay off. Visitors get a pause button, and autoplay waits for people who prefer reduced motion.',
+							'emma-slider'
+						) }
+						min={ 0 }
+						step={ 0.5 }
+						value={ autoplay }
 						onChange={ ( value ) =>
-							setAttributes( { autoplayInterval: parseFloat( value ) || '' } )
-						}
-					/>
-					<UnitControl
-						label={ 'Gap Between Slides' }
-						value={ attributes.slideGap }
-						unit={ 'rem' }
-						onChange={ ( value ) => 
-							setAttributes( { slideGap: value } )
+							setAttributes( {
+								autoplay: Math.max(
+									0,
+									parseFloat( value ) || 0
+								),
+							} )
 						}
 					/>
 				</PanelBody>
-				<PanelBody
-					title={ __( 'Slides per Page' ) }
-					initialOpen={ false }
-				>
-					<SlidesPerPage/>
-				</PanelBody>
-				<PanelBody
-					title={ __( 'Slide Navigation Options' ) }
-				>
+				<PanelBody title={ __( 'Navigation', 'emma-slider' ) }>
 					<ToggleControl
-						label={ __( 'Show Arrow Navigation' ) }
-						help={ __( 'Shows the left/right navigation arrows.' ) }
-						checked={ attributes.showArrows }
-						onChange={ ( value ) => {
+						__nextHasNoMarginBottom
+						label={ __( 'Arrows', 'emma-slider' ) }
+						checked={ showArrows }
+						onChange={ ( value ) =>
 							setAttributes( { showArrows: value } )
-						} }
+						}
 					/>
-					{ 
-						attributes.showArrows && 
-						<ToggleControl
-							label={ __( 'Outer Arrows' ) }
-							help={ __( 'Adds side margin to slider so arrows are outside of slides.' ) }
-							checked={ attributes.outerArrows }
-							onChange={ ( value ) => {
-								setAttributes( { outerArrows: value } )
-							} }
+					{ showArrows && (
+						<SelectControl
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+							label={ __( 'Arrow position', 'emma-slider' ) }
+							help={ __(
+								'Below keeps the arrows off the slides, for logos and text.',
+								'emma-slider'
+							) }
+							value={ arrowPosition }
+							options={ [
+								{
+									label: __( 'On the slides', 'emma-slider' ),
+									value: 'inside',
+								},
+								{
+									label: __(
+										'Below the slides',
+										'emma-slider'
+									),
+									value: 'below',
+								},
+							] }
+							onChange={ ( value ) =>
+								setAttributes( { arrowPosition: value } )
+							}
 						/>
-					}
+					) }
 					<ToggleControl
-						label={ __( 'Show Pagination' ) }
-						help={ __( 'Shows the pagination dots underneath the slider.' ) }
-						checked={ attributes.showPagination }
-						onChange={ ( value ) => {
-							setAttributes( { showPagination: value } )
-						} }
+						__nextHasNoMarginBottom
+						label={ __( 'Dots', 'emma-slider' ) }
+						checked={ showDots }
+						onChange={ ( value ) =>
+							setAttributes( { showDots: value } )
+						}
 					/>
 				</PanelBody>
-				<PanelColorSettings
-					title={ __( 'Slide Navigation Colors' ) }
-					colorSettings={ [
-						{
-							value: arrowColor.color,
-							onChange: setArrowColor,
-							label: __( 'Arrow Color' ),
-						},
-						{
-							value: paginationColor.color,
-							onChange: setPaginationColor,
-							label: __( 'Pagination Color' ),
-						},
-						{
-							value: currentPageColor.color,
-							onChange: setCurrentPageColor,
-							label: __( 'Current Page Color' ),
-						},
-					] }
-				/>
 				<PanelBody
-					title={ __( 'Manual Settings' ) }
+					title={ __( 'Accessibility', 'emma-slider' ) }
 					initialOpen={ false }
 				>
-					<TextareaControl
-						value={ attributes.settingsJSON }
-						help={ html( 'Enter JSON properties for additional settings found <a href="https://glidejs.com/docs/options/" target="_blank">here</a>. Make sure there are not quotes around numeric values!' ) }
-						placeholder='"setting1":"value1",&#10;"setting2":"value2",&#10;"numberSetting":1234'
+					<TextControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Slider name', 'emma-slider' ) }
+						help={ __(
+							'Read out by screen readers, for example "Featured events". Defaults to "Slideshow".',
+							'emma-slider'
+						) }
+						value={ label }
 						onChange={ ( value ) =>
-							setAttributes( { settingsJSON: value } )
+							setAttributes( { label: value } )
 						}
 					/>
 				</PanelBody>
 			</InspectorControls>
-			<div { ...innerBlocksProps  } role="group"></div>
+			<div { ...innerBlocksProps } />
 		</>
 	);
 }
-
-export default compose( [
-	withColors( { 
-		arrowColor: 'arrow-color',
-		paginationColor: 'pagination-color',
-		currentPageColor: 'current-page-color', 
-	} ),
-] )( SliderEdit );

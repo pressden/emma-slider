@@ -1,91 +1,79 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/block.json",
-	"apiVersion": 2,
-	"name": "emma/slider",
-	"icon": "slides",
-	"version": "0.1.0",
-	"title": "Slider",
-	"category": "widgets",
-	"description": "A slider block.",
-	"attributes": {
-		"type": {
-			"type": "string",
-			"default": "slide"
-		},
-		"autoplayInterval": {
-			"type": "number"
-		},
-		"slideGap": {
-			"type": "string"
-		},
-		"arrowColor": {
-			"type": "string"
-		},
-		"customArrowColor": {
-			"type": "string"
-		},
-		"paginationColor": {
-			"type": "string"
-		},
-		"customPaginationColor": {
-			"type": "string"
-		},
-		"currentPageColor": {
-			"type": "string"
-		},
-		"customCurrentPageColor": {
-			"type": "string"
-		},
-		"settingsJSON": {
-			"type": "string",
-			"default": ""
-		},
-		"slidesPerPageDesktop": {
-			"type": "integer"
-		},
-		"slidesPerPageTablet": {
-			"type": "integer"
-		},
-		"slidesPerPageMobile": {
-			"type": "integer"
-		},
-		"showArrows": {
-			"type": "boolean",
-			"default": true
-		},
-		"outerArrows": {
-			"type": "boolean",
-			"default": false
-		},
-		"showPagination": {
-			"type": "boolean",
-			"default": false
-		}
-	},
-	"supports": {
-		"align": [ "wide", "full" ],
-		"anchor": true,
-		"html": false,
-		"spacing": {
-			"margin": true,
-			"padding": true
-		},
-		"typography": {
-			"fontSize": true,
-			"lineHeight": true,
-			"__experimentalFontFamily": true,
-			"__experimentalFontWeight": true,
-			"__experimentalFontStyle": true,
-			"__experimentalTextTransform": true,
-			"__experimentalTextDecoration": true,
-			"__experimentalLetterSpacing": true,
-			"__experimentalDefaultControls": {
-				"fontSize": true
-			}
-		}
-	},
-	"textdomain": "emma-slider",
-	"editorScript": "file:./index.js",
-	"style": "file:./style-index.css",
-	"viewScript": "file:./view.js"
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "emma/slider",
+  "version": "3.0.0",
+  "title": "Slider",
+  "category": "design",
+  "icon": "slides",
+  "description": "Slides of any blocks, shown one or more at a time, with optional autoplay, arrows and dots.",
+  "keywords": [
+    "carousel",
+    "slideshow",
+    "rotator"
+  ],
+  "textdomain": "emma-slider",
+  "attributes": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "slide",
+        "loop",
+        "fade"
+      ],
+      "default": "slide"
+    },
+    "autoplay": {
+      "type": "number",
+      "default": 0
+    },
+    "showArrows": {
+      "type": "boolean",
+      "default": true
+    },
+    "arrowPosition": {
+      "type": "string",
+      "enum": [
+        "inside",
+        "below"
+      ],
+      "default": "inside"
+    },
+    "showDots": {
+      "type": "boolean",
+      "default": false
+    },
+    "perPage": {
+      "type": "number",
+      "default": 1
+    },
+    "perPageTablet": {
+      "type": "number"
+    },
+    "perPageMobile": {
+      "type": "number"
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
 }

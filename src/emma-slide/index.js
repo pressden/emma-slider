@@ -1,38 +1,29 @@
-/**
- * Registers a new block provided a unique name and an object defining its behavior.
- *
- * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-registration/
- */
+import { __ } from '@wordpress/i18n';
 import { registerBlockType } from '@wordpress/blocks';
+import {
+	InnerBlocks,
+	useBlockProps,
+	useInnerBlocksProps,
+} from '@wordpress/block-editor';
 
-/**
- * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
- * All files containing `style` keyword are bundled together. The code used
- * gets applied both to the front of your site and to the editor.
- *
- * @see https://www.npmjs.com/package/@wordpress/scripts#using-css
- */
-import './style.scss';
+import metadata from './block.json';
 
-/**
- * Internal dependencies
- */
-import Edit from './edit';
-import save from './save';
+const TEMPLATE = [
+	[
+		'core/paragraph',
+		{ placeholder: __( 'Add slide content…', 'emma-slider' ) },
+	],
+];
 
-/**
- * Every block starts by registering a new block type definition.
- *
- * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-registration/
- */
-registerBlockType('emma/slide', {
-	/**
-	 * @see ./edit.js
-	 */
+function Edit() {
+	const innerBlocksProps = useInnerBlocksProps( useBlockProps(), {
+		template: TEMPLATE,
+	} );
+	return <div { ...innerBlocksProps } />;
+}
+
+registerBlockType( metadata.name, {
 	edit: Edit,
-
-	/**
-	 * @see ./save.js
-	 */
-	save,
-});
+	// Rendered on the server (render.php): only the slide's blocks are saved.
+	save: () => <InnerBlocks.Content />,
+} );
