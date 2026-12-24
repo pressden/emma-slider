@@ -1,27 +1,28 @@
 <?php
 /**
  * Plugin Name:       Emma Slider
- * Description:       Example block written with ESNext standard and JSX support – build/emma-faq step required.
- * Requires at least: 5.8
- * Requires PHP:      7.0
- * Version:           0.1.0
- * Author:            The WordPress Contributors
+ * Plugin URI:        https://github.com/pressden/emma-slider
+ * Description:       A slider block for the Emma theme: slides of any blocks, with autoplay, arrows, dots and slides per page.
+ * Version:           3.0.0
+ * Requires at least: 7.2
+ * Requires PHP:      8.4
+ * Author:            D.S. Webster | Eric Michel
+ * Author URI:        https://github.com/pressden
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       emma-slider
+ * Update URI:        https://github.com/pressden/emma-slider
  *
- * @package           create-block
+ * @package EmmaSlider
  */
 
+defined( 'ABSPATH' ) || exit;
+
 /**
- * Registers the block using the metadata loaded from the `block.json` file.
- * Behind the scenes, it registers also all assets so they can be enqueued
- * through the block editor in the corresponding context.
- *
- * @see https://developer.wordpress.org/reference/functions/register_block_type/
+ * Registers the Slider and Slide blocks from their built block.json files.
  */
-function create_block_emma_slider_block_init() {
+function emma_slider_register_blocks() {
 	register_block_type( __DIR__ . '/build/emma-slider' );
 	register_block_type( __DIR__ . '/build/emma-slide' );
 }
-add_action( 'init', 'create_block_emma_slider_block_init' );
+add_action( 'init', 'emma_slider_register_blocks' );

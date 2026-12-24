@@ -1,92 +1,164 @@
-@import "~/node_modules/@splidejs/splide/src/css/core/index.scss";
+@use "@splidejs/splide/dist/css/splide-core.min";
 
-.splide {
+// Controls use the theme's primary color on white, so they show on photos and
+// plain backgrounds alike.
+.wp-block-emma-slider {
+	--emma-slider--control: var(--wp--preset--color--primary, currentcolor);
+	--emma-slider--control-background: var(--wp--preset--color--white, #fff);
 	position: relative;
 
-	&.has-pagination {
-		padding-bottom: 2rem;
+	.splide__list {
+		margin: 0;
+		padding: 0;
 	}
 
-	button {
-		&.ignore-theme {
-			cursor: pointer;
+	.splide__slide {
 
-			&:focus-visible {
-				outline: 3px solid;
-				outline-offset: 3px;
-				outline-color: currentColor;
-			}
+		> :first-child {
+			margin-block-start: 0;
+		}
+
+		> :last-child {
+			margin-block-end: 0;
+		}
+
+		// A cover fills its slide, so slides of different heights line up.
+		> .wp-block-cover:only-child {
+			height: 100%;
 		}
 	}
 }
 
-body { //used to increase specificity
-	.splide {
-		&.has-outer-arrows {
-			width: calc( 100% - var(--layout-spacer-x) * 2 - 70px );
-		}
-	}
-}
-
-.splide__arrow {
+.wp-block-emma-slider .splide__arrow,
+.wp-block-emma-slider .emma-slider__toggle {
 	position: absolute;
-	display: flex;
-	top: 50%;
 	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
 	padding: 0;
-	color: var( --emma-slider--arrow-color, black );
-	background-color: transparent;
+	color: var(--emma-slider--control);
+	background: var(--emma-slider--control-background);
 	border: 0;
+	border-radius: 50%;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+	cursor: pointer;
 
 	svg {
-		fill: currentColor;
+		width: 1.25rem;
+		height: 1.25rem;
+		fill: currentcolor;
+	}
+
+	&:disabled {
+		opacity: 0.4;
+		cursor: default;
+	}
+
+	&:focus-visible {
+		outline: 3px solid var(--emma-slider--control);
+		outline-offset: 2px;
 	}
 }
 
-.splide__arrow--prev {
+.wp-block-emma-slider .splide__arrow {
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.wp-block-emma-slider .splide__arrow--prev {
 	left: 1rem;
-	transform: scaleX( -1 ) translateY( -50% );
 
-	.has-outer-arrows & {
-		left: -40px;
+	svg {
+		transform: scaleX(-1);
 	}
 }
 
-.splide__arrow--next {
+.wp-block-emma-slider .splide__arrow--next {
 	right: 1rem;
-	transform: translateY( -50% );
-	
-	.has-outer-arrows & {
-		right: -40px;
+}
+
+.wp-block-emma-slider .emma-slider__toggle {
+	top: 1rem;
+	right: 1rem;
+	width: 2.25rem;
+	height: 2.25rem;
+
+	svg {
+		width: 1rem;
+		height: 1rem;
+	}
+
+	.splide__toggle__play,
+	.splide__toggle__pause {
+		display: flex;
+	}
+
+	.splide__toggle__pause,
+	&.is-active .splide__toggle__play {
+		display: none;
+	}
+
+	&.is-active .splide__toggle__pause {
+		display: flex;
 	}
 }
 
-.splide__pagination {
-	position: absolute;
-	bottom: 0;
-	left: 50%;
-	transform: translateX( -50% );
+.wp-block-emma-slider .splide__pagination {
+	position: static;
+	gap: 0.5rem;
+	margin: 1rem 0 0;
 	padding: 0;
-	gap: 0.25rem;
+	list-style: none;
 }
 
-.splide__pagination__page {
-	position: relative;
-	color: var( --emma-slider--pagination-color, gray );
-	background-color: currentColor;
+.wp-block-emma-slider .splide__pagination__page {
+	display: block;
+	width: 0.875rem;
+	height: 0.875rem;
+	padding: 0;
+	background: transparent;
+	border: 2px solid var(--emma-slider--control);
 	border-radius: 50%;
-	border: 0;
-	height: 1rem;
-	width: 1rem;
+	cursor: pointer;
 
 	&.is-active {
-		z-index: 1;
-		color: var( --emma-slider--current-page-color, black );
+		background: var(--emma-slider--control);
+	}
+
+	&:focus-visible {
+		outline: 3px solid var(--emma-slider--control);
+		outline-offset: 2px;
 	}
 }
 
-.wp-block-emma-slide {
-	> :last-child {
-		margin-bottom: 0;
+// Arrows below: a control row under the slides, arrows at its ends and dots
+// between them, so the arrows never cover a slide.
+.wp-block-emma-slider.is-arrows-below {
+	padding-bottom: 3.75rem;
+
+	.splide__arrow {
+		top: auto;
+		bottom: 0;
+		transform: none;
+	}
+
+	.splide__arrow--prev {
+		left: 0;
+	}
+
+	.splide__arrow--next {
+		right: 0;
+	}
+
+	.splide__pagination {
+		position: absolute;
+		right: 3.5rem;
+		bottom: 0;
+		left: 3.5rem;
+		height: 2.75rem;
+		margin: 0;
 	}
 }

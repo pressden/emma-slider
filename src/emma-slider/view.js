@@ -1,18 +1,23 @@
 import Splide from '@splidejs/splide';
 
-document.addEventListener( 'DOMContentLoaded', function() {
-	var defaultSliderSettings = {
-		classes: {
-			arrow: 'splide__arrow ignore-theme',
-			page: 'splide__pagination__page ignore-theme'
-		},
-		rewind: true
-	}
-	document.querySelectorAll( '.wp-block-emma-slider' ).forEach( slider => {
-		let sliderSettings = { 
-			...defaultSliderSettings,
-			...JSON.parse( slider.dataset.sliderSettings )
-		};
-		new Splide( slider, sliderSettings ).mount();
-	} );
-} );
+/** Starts every slider on the page with the settings render.php wrote into it. */
+function emmaSliderMount() {
+	document
+		.querySelectorAll( '.wp-block-emma-slider[data-emma-slider]' )
+		.forEach( ( slider ) => {
+			if ( slider.classList.contains( 'is-initialized' ) ) {
+				return;
+			}
+			let settings = {};
+			try {
+				settings = JSON.parse( slider.dataset.emmaSlider );
+			} catch {}
+			new Splide( slider, settings ).mount();
+		} );
+}
+
+if ( 'loading' === document.readyState ) {
+	document.addEventListener( 'DOMContentLoaded', emmaSliderMount );
+} else {
+	emmaSliderMount();
+}
