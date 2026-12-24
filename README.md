@@ -12,7 +12,7 @@ Built on [Splide](https://splidejs.com/). The block renders on the server, so it
 | Slides | Slides at a time | Desktop, tablet (below 782px) and phone (below 600px). Empty means the same as the next larger size. Fade always shows one. |
 | Autoplay | Seconds per slide | 0 turns it off. Visitors get a pause button; autoplay pauses on hover and focus, and waits for a click on play for people who prefer reduced motion. |
 | Navigation | Arrows, Dots | Arrows on, dots off by default. |
-| Navigation | Arrow position | On the slides, or below them (with the dots between) so they never cover logos or text. |
+| Navigation | Arrow position | On the slides; beside them (the slider makes room at its sides; full-width sliders and phones keep them on the slides); or below them, with the dots between. Beside and below never cover logos or text. |
 | Accessibility | Slider name | Read out by screen readers. Defaults to "Slideshow". |
 | Dimensions | Block spacing | The gap between slides. |
 

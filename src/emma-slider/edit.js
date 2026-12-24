@@ -183,7 +183,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							__nextHasNoMarginBottom
 							label={ __( 'Arrow position', 'emma-slider' ) }
 							help={ __(
-								'Below keeps the arrows off the slides, for logos and text.',
+								'Beside and below keep the arrows off the slides, for logos and text. Full-width sliders and phones show beside arrows on the slides.',
 								'emma-slider'
 							) }
 							value={ arrowPosition }
@@ -191,6 +191,13 @@ export default function Edit( { attributes, setAttributes } ) {
 								{
 									label: __( 'On the slides', 'emma-slider' ),
 									value: 'inside',
+								},
+								{
+									label: __(
+										'Beside the slides',
+										'emma-slider'
+									),
+									value: 'beside',
 								},
 								{
 									label: __(

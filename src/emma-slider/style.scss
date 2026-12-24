@@ -68,6 +68,12 @@
 	transform: translateY(-50%);
 }
 
+// The dots row (1rem gap + 0.875rem dots) sits under the slides: center the
+// arrows on the slides, not on slides plus dots.
+.wp-block-emma-slider:not(.is-arrows-below):has(> .splide__pagination) .splide__arrow {
+	top: calc(50% - 0.9375rem);
+}
+
 .wp-block-emma-slider .splide__arrow--prev {
 	left: 1rem;
 
@@ -160,5 +166,39 @@
 		left: 3.5rem;
 		height: 2.75rem;
 		margin: 0;
+	}
+}
+
+// Arrows beside: the slider makes room at its sides for the arrows. A
+// full-width slider or a phone has no room, so they stay on the slides.
+.wp-block-emma-slider.is-arrows-beside:not(.alignfull) {
+	padding-inline: 3.75rem;
+
+	.splide__arrow--prev {
+		left: 0;
+	}
+
+	.splide__arrow--next {
+		right: 0;
+	}
+
+	.emma-slider__toggle {
+		right: 4.75rem;
+	}
+
+	@media (max-width: 599px) {
+		padding-inline: 0;
+
+		.splide__arrow--prev {
+			left: 1rem;
+		}
+
+		.splide__arrow--next {
+			right: 1rem;
+		}
+
+		.emma-slider__toggle {
+			right: 1rem;
+		}
 	}
 }

@@ -25,7 +25,7 @@
 		},
 		"arrowPosition": {
 			"type": "string",
-			"enum": [ "inside", "below" ],
+			"enum": [ "inside", "beside", "below" ],
 			"default": "inside"
 		},
 		"showDots": {

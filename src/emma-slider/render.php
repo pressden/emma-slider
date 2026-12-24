@@ -83,11 +83,17 @@ $emma_slider_settings = array(
 	),
 );
 
+// Arrows on the slides need no class; beside and below change the layout around the slides.
+$emma_slider_arrows_class = '';
+if ( ! empty( $attributes['showArrows'] ) && in_array( $attributes['arrowPosition'] ?? '', array( 'beside', 'below' ), true ) ) {
+	$emma_slider_arrows_class = ' is-arrows-' . $attributes['arrowPosition'];
+}
+
 $emma_slider_label = trim( (string) ( $attributes['label'] ?? '' ) );
 
 $emma_slider_wrapper = get_block_wrapper_attributes(
 	array(
-		'class'            => 'below' === ( $attributes['arrowPosition'] ?? '' ) && ! empty( $attributes['showArrows'] ) ? 'splide is-arrows-below' : 'splide',
+		'class'            => 'splide' . $emma_slider_arrows_class,
 		'aria-label'       => '' === $emma_slider_label ? __( 'Slideshow', 'emma-slider' ) : $emma_slider_label,
 		'data-emma-slider' => wp_json_encode( $emma_slider_settings ),
 	)

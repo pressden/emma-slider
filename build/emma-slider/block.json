@@ -35,6 +35,7 @@
       "type": "string",
       "enum": [
         "inside",
+        "beside",
         "below"
       ],
       "default": "inside"
